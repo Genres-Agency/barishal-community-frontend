@@ -21,7 +21,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...hub(JOBS_SEO, 0.8, "daily"),
     ["/jobs/post", 0.4, "monthly"],
     ["/barishal", 0.6, "monthly"],
+    ["/about", 0.5, "monthly"],
     ["/advertise", 0.3, "monthly"],
+    ["/privacy", 0.2, "yearly"],
+    ["/terms", 0.2, "yearly"],
   ];
   return routes.map(([path, priority, changeFrequency]) => ({ url: `${SITE_URL}${path}`, changeFrequency, priority }));
 }

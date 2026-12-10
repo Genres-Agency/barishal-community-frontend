@@ -17,6 +17,9 @@ export const SITE_DESCRIPTION_BN =
 export const SITE_DESCRIPTION_EN =
   "Barishal's daily information board: launch and bus schedules, easy-bike fares, doctor chambers and serials, SBMCH emergency, blood donors, local services and notices.";
 
+/** Where people reach the developer: about page, privacy and terms. */
+export const CONTACT_EMAIL = "mujahid.py@gmail.com";
+
 /** Helplines shown in the persistent strip. Numbers marked `placeholder` must be verified before launch. */
 export const HELPLINES = [
   {

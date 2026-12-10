@@ -60,6 +60,12 @@ const CARDS = [
     photo: "public/places/kirtankhola.jpg",
   },
   {
+    file: "about",
+    eyebrow: "আমাদের সম্পর্কে",
+    headline: "বরিশালের দরকারি তথ্য,<br>এক জায়গায়, বাংলায়",
+    chips: ["উৎসসহ তথ্য", "সরাসরি কল", "সবার জন্য বিনামূল্যে"],
+  },
+  {
     file: "advertise",
     eyebrow: "বিজ্ঞাপন",
     headline: "আপনার চেম্বার, দোকান<br>বা সেবার বিজ্ঞাপন দিন",
