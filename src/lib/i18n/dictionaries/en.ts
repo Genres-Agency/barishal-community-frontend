@@ -97,7 +97,7 @@ export const en: TranslationDictionary = {
   },
   healthcare: {
     title: 'Barishal Healthcare & Doctor Directory',
-    subtitle: 'Sher-e-Bangla Medical College (SBMCH), specialist doctor chambers, serial booking, diagnostic tariffs, and emergency blood donor support.',
+    subtitle: 'Sher-e-Bangla Medical College (SBMCH), specialist doctor chambers, serial phone numbers, diagnostic tariffs, and emergency blood donor support.',
     doctors: 'Specialist Doctors & Chambers',
     sbmchHub: 'SBMCH & Government Services',
     diagnosticTests: 'Diagnostic Tests & Pricing',

@@ -21,6 +21,7 @@ import {
   Flag,
   ExternalLink,
   Landmark,
+  LayoutGrid,
   MapPin,
   Megaphone,
   MessageCircle,
@@ -32,7 +33,6 @@ import {
   Wrench,
 } from "lucide-react";
 import {
-  Callout,
   CallButton,
   EmptyState,
   LoadingRows,
@@ -43,6 +43,8 @@ import {
   useUrlTab,
 } from "@/components/sign";
 import { cn } from "@/lib/utils";
+import CategoryTiles from "@/components/sign/CategoryTiles";
+import { directoryIcon } from "@/lib/directory-icons";
 
 const TABS = ["providers", "merchants", "notices"] as const;
 type ActiveTab = (typeof TABS)[number];
@@ -160,17 +162,27 @@ export default function ServicesHub({ initialTab = "providers" }: { initialTab?:
             </button>
           </div>
 
-          <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t.services.categories}>
-            <button type="button" className="chip" aria-pressed={selectedCategory === "all"} onClick={() => setSelectedCategory("all")}>
-              {t.services.allCategories}
-            </button>
-            {serviceCategories.map((c) => (
-              <button key={c.id} type="button" className="chip" aria-pressed={selectedCategory === c.slug} onClick={() => setSelectedCategory(c.slug)}>
-                {isBn ? c.nameBn : c.name}
-                {c.providerCount !== undefined && <span className="tabular opacity-60">{toBnDigits(c.providerCount)}</span>}
-              </button>
-            ))}
-          </div>
+          <CategoryTiles
+            idPrefix="svc-cat"
+            label={t.services.categories}
+            selected={selectedCategory}
+            onSelect={setSelectedCategory}
+            countLabel={(n) => (n > 0 ? (isBn ? `${toBnDigits(n)} জন` : `${n} listed`) : isBn ? "শিগগিরই" : "Soon")}
+            tiles={[
+              {
+                key: "all",
+                Icon: LayoutGrid,
+                name: t.services.allCategories,
+                count: serviceCategories.reduce((n, c) => n + (c.providerCount ?? 0), 0),
+              },
+              ...serviceCategories.map((c) => ({
+                key: c.slug,
+                Icon: directoryIcon(c.icon, Wrench),
+                name: isBn ? c.nameBn : c.name,
+                count: c.providerCount,
+              })),
+            ]}
+          />
 
           <SponsoredSlot placement="SERVICES" scope={selectedCategory !== "all" ? selectedCategory : undefined} pitch />
 
@@ -195,16 +207,27 @@ export default function ServicesHub({ initialTab = "providers" }: { initialTab?:
             <SearchField value={searchTerm} onChange={setSearchTerm} placeholder={t.services.searchMerchantPlaceholder} className="flex-1" />
             <AreaSelect options={merchantAreas} />
           </div>
-          <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t.services.categories}>
-            <button type="button" className="chip" aria-pressed={selectedCategory === "all"} onClick={() => setSelectedCategory("all")}>
-              {t.services.allCategories}
-            </button>
-            {merchantCategories.map((c) => (
-              <button key={c.id} type="button" className="chip" aria-pressed={selectedCategory === c.slug} onClick={() => setSelectedCategory(c.slug)}>
-                {isBn ? c.nameBn : c.name}
-              </button>
-            ))}
-          </div>
+          <CategoryTiles
+            idPrefix="shop-cat"
+            label={t.services.categories}
+            selected={selectedCategory}
+            onSelect={setSelectedCategory}
+            countLabel={(n) => (n > 0 ? (isBn ? `${toBnDigits(n)}টি দোকান` : `${n} shop${n > 1 ? "s" : ""}`) : isBn ? "শিগগিরই" : "Soon")}
+            tiles={[
+              {
+                key: "all",
+                Icon: LayoutGrid,
+                name: t.services.allCategories,
+                count: merchantCategories.reduce((n, c) => n + (c.merchantCount ?? 0), 0),
+              },
+              ...merchantCategories.map((c) => ({
+                key: c.slug,
+                Icon: directoryIcon(c.icon, Store),
+                name: isBn ? c.nameBn : c.name,
+                count: c.merchantCount,
+              })),
+            ]}
+          />
 
           <SponsoredSlot placement="MERCHANTS" scope={selectedCategory !== "all" ? selectedCategory : undefined} pitch />
 
@@ -292,11 +315,6 @@ function ProviderRow({ provider, onReport }: { provider: LocalServiceProvider; o
           <span className="inline-flex items-center gap-1">
             <MapPin className="h-3.5 w-3.5" aria-hidden />
             {bn ? provider.areaBn : provider.area}
-          </span>
-          <span className="inline-flex items-center gap-1 text-ink-soft">
-            <Star className="h-3.5 w-3.5 fill-marigold text-marigold" aria-hidden />
-            <span className="tabular font-semibold">{toBnDigits(provider.rating.toFixed(1))}</span>
-            <span className="text-ink-mute">({toBnDigits(provider.reviewCount)})</span>
           </span>
           {provider.experienceYears ? (
             <span>

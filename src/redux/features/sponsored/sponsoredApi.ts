@@ -56,6 +56,8 @@ export interface AdSettings {
   bkashNumber: string;
   whatsappNumber: string;
   prices: Record<AdPlacement, number>;
+  /** Taka for one highlighted job post (until its deadline) */
+  jobHighlightPrice: number;
 }
 
 /** Labels shared by the advertise page, the slot and the dashboard. */

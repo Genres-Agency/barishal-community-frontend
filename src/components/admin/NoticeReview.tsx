@@ -9,6 +9,10 @@ import {
   Inbox,
   Newspaper,
   LogIn,
+  Briefcase,
+  Stethoscope,
+  Ship,
+  Wrench,
   Megaphone,
   Pencil,
   Pin,
@@ -34,12 +38,17 @@ import {
   useUpdateFeedSourceMutation,
 } from "@/redux/features/notice-ingest/noticeIngestApi";
 import NewsPanel from "./NewsPanel";
+import JobsPanel from "./JobsPanel";
+import HealthcarePanel from "./HealthcarePanel";
+import TransitPanel from "./TransitPanel";
+import ServicesPanel from "./ServicesPanel";
+import { useGetJobsPendingCountQuery } from "@/redux/features/jobs/jobsApi";
 import SponsoredPanel from "./SponsoredPanel";
 import AdminsPanel from "./AdminsPanel";
 import { Callout, EmptyState, LoadingRows, PageBoard, TabStrip, useUrlTab } from "@/components/sign";
 import { cn } from "@/lib/utils";
 
-const TABS = ["news", "pending", "sources", "ads", "admins"] as const;
+const TABS = ["news", "pending", "sources", "jobs", "health", "transit", "services", "ads", "admins"] as const;
 type Tab = (typeof TABS)[number];
 
 function useRelativeTime() {
@@ -64,6 +73,7 @@ export default function NoticeReview({ initialTab = "news" }: { initialTab?: str
 
   const pending = useGetPendingNoticesQuery(undefined, { skip: !isAdmin, pollingInterval: 5 * 60_000 });
   const sources = useGetFeedSourcesQuery(undefined, { skip: !isAdmin });
+  const jobsPending = useGetJobsPendingCountQuery(undefined, { skip: !isAdmin, pollingInterval: 10 * 60_000 });
   const [runAll, { isLoading: running }] = useRunAllFeedsMutation();
 
   const onRun = async () => {
@@ -143,12 +153,24 @@ export default function NoticeReview({ initialTab = "news" }: { initialTab?: str
           { id: "news", label: bn ? "হোমের খবর" : "Home news", icon: Newspaper },
           { id: "pending", label: bn ? "নোটিশ রিভিউ" : "Notices to review", icon: Inbox, count: pendingCount },
           { id: "sources", label: bn ? "খবরের উৎস" : "Sources", icon: Rss, count: sources.data?.length },
+          { id: "jobs", label: bn ? "চাকরি" : "Jobs", icon: Briefcase, count: jobsPending.data?.pending || undefined },
+          { id: "health", label: bn ? "ডাক্তার ও স্বাস্থ্য" : "Doctors & health", icon: Stethoscope },
+          { id: "transit", label: bn ? "যাতায়াত" : "Transport", icon: Ship },
+          { id: "services", label: bn ? "সেবা ও দোকান" : "Services & shops", icon: Wrench },
           { id: "ads", label: bn ? "বিজ্ঞাপন" : "Sponsored", icon: Megaphone },
           { id: "admins", label: bn ? "অ্যাডমিন" : "Admins", icon: Users },
         ]}
       />
 
-      {tab === "admins" ? (
+      {tab === "jobs" ? (
+        <JobsPanel />
+      ) : tab === "health" ? (
+        <HealthcarePanel />
+      ) : tab === "transit" ? (
+        <TransitPanel />
+      ) : tab === "services" ? (
+        <ServicesPanel />
+      ) : tab === "admins" ? (
         <AdminsPanel />
       ) : tab === "ads" ? (
         <SponsoredPanel />

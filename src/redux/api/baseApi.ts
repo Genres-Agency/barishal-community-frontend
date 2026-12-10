@@ -103,6 +103,6 @@ const baseQueryWithRefreshToken: BaseQueryFn<
 export const baseApi = createApi({
   reducerPath: "baseApi",
   baseQuery: baseQueryWithRefreshToken,
-  tagTypes: ["Admin", "User", "Post", "Category", "Hashtag", "Like", "Comment", "Transit", "Healthcare", "Services", "Sponsored"],
+  tagTypes: ["Admin", "User", "Post", "Category", "Hashtag", "Like", "Comment", "Transit", "Healthcare", "Services", "Sponsored", "Jobs"],
   endpoints: () => ({}),
 });

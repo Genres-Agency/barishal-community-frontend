@@ -137,6 +137,7 @@ export const transitApi = baseApi.injectEndpoints({
         url: "/transit/fare-guide",
         method: "GET",
       }),
+      providesTags: ["Transit"],
     }),
     getKuakataPlan: builder.query<KuakataPlanResponse, { origin?: string }>({
       query: (params) => ({

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import TodayBoard from "@/components/home/TodayBoard";
 import { SITE_DESCRIPTION_BN, SITE_URL } from "@/lib/site";
-import { PLACES } from "@/lib/places";
+import { PLACES, placeOfTheDay } from "@/lib/places";
+
+// The hero photo changes once a day; regenerate the page hourly so it rolls over near midnight.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: { absolute: "বরিশাল কমিউনিটি | আজকের লঞ্চ, বাস, ডাক্তার ও জরুরি তথ্য" },
@@ -33,7 +36,7 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(placesJsonLd) }} />
-      <TodayBoard />
+      <TodayBoard heroPlace={placeOfTheDay()} />
     </>
   );
 }

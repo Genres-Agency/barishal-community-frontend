@@ -679,6 +679,19 @@ function SettingsForm() {
           </Field>
         ))}
       </FieldGroup>
+      <FieldGroup title={bn ? "চাকরির হাইলাইট (৳, প্রতি পোস্ট)" : "Job highlight (৳ per post)"}>
+        <Field label={bn ? "শেষ তারিখ পর্যন্ত তালিকার ওপরে" : "Top of /jobs until the deadline"}>
+          <input
+            className="field tabular"
+            type="number"
+            min={0}
+            step={50}
+            required
+            value={f.jobHighlightPrice}
+            onChange={(e) => setF({ ...f, jobHighlightPrice: Number(e.target.value) })}
+          />
+        </Field>
+      </FieldGroup>
       <button type="submit" className="btn-primary" disabled={saving}>
         <Save className="h-4 w-4" aria-hidden />
         {saving ? (bn ? "সংরক্ষণ হচ্ছে…" : "Saving…") : bn ? "সংরক্ষণ" : "Save"}

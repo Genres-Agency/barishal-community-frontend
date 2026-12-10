@@ -15,7 +15,7 @@ export default function MobileBottomNav() {
       aria-label="Bottom"
       className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper md:hidden"
     >
-      <div className="grid h-16 grid-cols-4">
+      <div className="grid h-16 grid-cols-5">
         {items.map((item) => {
           const Icon = item.icon;
           const active = item.match(pathname);

@@ -8,15 +8,12 @@ import {
   useGetHospitalDesksQuery,
   useGetDiagnosticTestsQuery,
   useGetBloodDonorsQuery,
-  DoctorItem,
 } from "@/redux/features/healthcare/healthcareApi";
 import {
   Ambulance,
-  CalendarCheck,
   CalendarDays,
   Clock3,
   Droplet,
-  FileSearch,
   FlaskConical,
   Hospital,
   MapPin,
@@ -27,8 +24,7 @@ import {
   DoorOpen,
 } from "lucide-react";
 import SponsoredSlot from "@/components/sponsored/SponsoredSlot";
-import AppointmentModal from "./AppointmentModal";
-import SerialTrackerModal from "./SerialTrackerModal";
+import SpecialtyPicker from "./SpecialtyPicker";
 import BloodDonorModal from "./BloodDonorModal";
 import {
   Callout,
@@ -63,8 +59,6 @@ export default function HealthcareHub({
   const [selectedTestCategory, setSelectedTestCategory] = useState("ALL");
   const [selectedBloodGroup, setSelectedBloodGroup] = useState("ALL");
 
-  const [selectedDoctorForBooking, setSelectedDoctorForBooking] = useState<DoctorItem | null>(null);
-  const [isTrackerOpen, setIsTrackerOpen] = useState(false);
   const [isDonorModalOpen, setIsDonorModalOpen] = useState(false);
 
   const { data: specialties = [] } = useGetSpecialtiesQuery();
@@ -103,17 +97,9 @@ export default function HealthcareHub({
         actions={
           <>
             <button
-              id="btn-open-serial-tracker"
-              onClick={() => setIsTrackerOpen(true)}
-              className="btn bg-white text-brand hover:bg-brand-50"
-            >
-              <FileSearch className="h-4 w-4" aria-hidden />
-              {t.healthcare.trackSerial}
-            </button>
-            <button
               id="btn-open-blood-donor-modal"
               onClick={() => setIsDonorModalOpen(true)}
-              className="btn border border-white/50 text-white hover:bg-white/10"
+              className="btn bg-white text-brand hover:bg-brand-50"
             >
               <Droplet className="h-4 w-4" aria-hidden />
               {t.healthcare.registerAsDonor}
@@ -134,24 +120,12 @@ export default function HealthcareHub({
             placeholder={t.healthcare.searchDoctorPlaceholder}
             className="max-w-xl"
           />
-          <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={t.healthcare.specialties}>
-            <button id="spec-pill-all" type="button" className="chip" aria-pressed={selectedSpecialtyId === null} onClick={() => setSelectedSpecialtyId(null)}>
-              {t.healthcare.allSpecialties}
-            </button>
-            {specialties.map((spec) => (
-              <button
-                key={spec.id}
-                id={`spec-pill-${spec.slug}`}
-                type="button"
-                className="chip"
-                aria-pressed={selectedSpecialtyId === spec.id}
-                onClick={() => setSelectedSpecialtyId(spec.id)}
-              >
-                {bn ? spec.nameBn : spec.name}
-                {spec.doctorCount > 0 && <span className="tabular opacity-60">{toBnDigits(spec.doctorCount)}</span>}
-              </button>
-            ))}
-          </div>
+          <SpecialtyPicker
+            specialties={specialties}
+            selected={selectedSpecialtyId}
+            onSelect={setSelectedSpecialtyId}
+            total={specialties.reduce((n, sp) => n + sp.doctorCount, 0)}
+          />
 
           <SponsoredSlot placement="DOCTORS" scope={specialties.find((s) => s.id === selectedSpecialtyId)?.slug} pitch />
 
@@ -233,17 +207,22 @@ export default function HealthcareHub({
                       <p className="text-sm text-ink-mute">{bn ? "চেম্বারের তথ্য নেই" : "No chamber listed"}</p>
                     )}
 
-                    <div className="flex flex-row gap-2 md:w-44 md:flex-col">
-                      <button
-                        id={`btn-book-serial-${doc.id}`}
-                        onClick={() => setSelectedDoctorForBooking(doc)}
-                        className="btn-primary flex-1 md:flex-none"
-                      >
-                        <CalendarCheck className="h-4 w-4" aria-hidden />
-                        {bn ? "সিরিয়াল নিন" : "Book serial"}
-                      </button>
-                      {ch?.serialPhone && (
-                        <CallButton id={`call-doc-${doc.id}`} phone={ch.serialPhone} variant="quiet" className="flex-1 md:flex-none" />
+                    <div className="flex flex-col gap-1.5 md:w-48">
+                      {ch?.serialPhone ? (
+                        <>
+                          <CallButton
+                            id={`call-doc-${doc.id}`}
+                            phone={ch.serialPhone}
+                            label={bn ? "সিরিয়ালের জন্য কল" : "Call for a serial"}
+                            variant="call"
+                          />
+                          <span className="tabular text-center text-sm text-ink-mute md:text-left">{toBnDigits(ch.serialPhone)}</span>
+                          {(bn ? ch.serialInstructionBn : ch.serialInstruction) && (
+                            <p className="text-xs text-ink-mute">{bn ? ch.serialInstructionBn : ch.serialInstruction}</p>
+                          )}
+                        </>
+                      ) : (
+                        <p className="text-sm text-ink-mute">{bn ? "সিরিয়ালের নম্বর শিগগিরই যোগ হবে" : "Serial number coming soon"}</p>
                       )}
                     </div>
                   </li>
@@ -473,8 +452,6 @@ export default function HealthcareHub({
         </section>
       )}
 
-      <AppointmentModal doctor={selectedDoctorForBooking} isOpen={!!selectedDoctorForBooking} onClose={() => setSelectedDoctorForBooking(null)} />
-      <SerialTrackerModal isOpen={isTrackerOpen} onClose={() => setIsTrackerOpen(false)} />
       <BloodDonorModal isOpen={isDonorModalOpen} onClose={() => setIsDonorModalOpen(false)} />
     </div>
   );

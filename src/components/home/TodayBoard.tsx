@@ -9,7 +9,8 @@ import { useGetSpecialtiesQuery } from "@/redux/features/healthcare/healthcareAp
 import { useGetCommunityNoticesQuery } from "@/redux/features/services/servicesApi";
 import {
   ArrowRight,
-  Bike,
+  BookOpen,
+  MapPin,
   Megaphone,
   Ship,
   Stethoscope,
@@ -21,6 +22,11 @@ import { banglaDate, gregorianDate } from "@/lib/time";
 import TopNews from "./TopNews";
 import { CounterQuickList } from "@/components/transit/OperatorDirectory";
 import PlacesToVisit from "./PlacesToVisit";
+import HomeJobs from "./HomeJobs";
+import HomeDoctors from "./HomeDoctors";
+import HomeFares from "./HomeFares";
+import Image from "next/image";
+import { heroFocus, type Place } from "@/lib/places";
 
 function useNowMinutes() {
   const [now, setNow] = useState<Date | null>(null);
@@ -32,8 +38,8 @@ function useNowMinutes() {
   return now;
 }
 
-export default function TodayBoard() {
-  const { locale, toBnDigits, formatCurrency } = useLocale();
+export default function TodayBoard({ heroPlace }: { heroPlace: Place }) {
+  const { locale } = useLocale();
   const bn = locale === "bn";
   const now = useNowMinutes();
 
@@ -53,33 +59,59 @@ export default function TodayBoard() {
   return (
     <div className="container space-y-6 pt-4 sm:space-y-8 sm:pt-8">
       {/* ---------- The signboard ---------- */}
-      <section aria-labelledby="today-title" className="board px-5 py-4 sm:px-8 sm:py-7">
-        <div>
-          <div>
-            <h1 id="today-title" className="lettering text-4xl sm:text-6xl">
+      {/* Photo of the day: one Barishal place per day under a flat ink wash (no gradient).
+          The green board colour shows through while the photo loads on a slow connection. */}
+      <section aria-labelledby="today-title" className="board isolate overflow-hidden">
+        <Image
+          src={heroPlace.image.src}
+          alt=""
+          fill
+          priority
+          quality={60}
+          sizes="(min-width: 1248px) 1200px, 100vw"
+          className="-z-20 object-cover"
+          style={{ objectPosition: heroFocus(heroPlace.id) }}
+        />
+        <div className="absolute inset-0 -z-10 bg-ink/[0.68]" aria-hidden />
+
+        <div className="flex min-h-[264px] flex-col px-5 py-5 sm:min-h-[360px] sm:px-8 sm:py-8">
+          <div className="flex-1">
+            <h1 id="today-title" className="lettering text-[2.75rem] sm:text-7xl">
               {bn ? "আজ বরিশাল" : "Barishal today"}
             </h1>
-            <p className="mt-2 text-white/90" suppressHydrationWarning>
+            <p className="mt-2 text-white/90 sm:text-lg" suppressHydrationWarning>
               {now ? gregorianDate(now, locale) : " "}
             </p>
             {bn && (
-              <p className="lettering-semi text-xl text-marigold" suppressHydrationWarning>
+              <p className="lettering-semi text-xl text-marigold sm:text-2xl" suppressHydrationWarning>
                 {now ? banglaDate(now) + " বঙ্গাব্দ" : " "}
               </p>
             )}
           </div>
-        </div>
 
-        {pinned && (
-          <Link
-            href="/services?tab=notices"
-            className="group mt-5 flex items-center gap-2.5 border-t border-white/25 pt-4 text-white"
-          >
-            <Megaphone className="h-5 w-5 shrink-0 text-white/80" aria-hidden />
-            <span className="line-clamp-2 min-w-0 flex-1 font-semibold group-hover:underline">{bn ? pinned.titleBn : pinned.titleEn || pinned.titleBn}</span>
-            <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
-          </Link>
-        )}
+          {pinned && (
+            <Link
+              href="/services?tab=notices"
+              className="group mt-6 flex items-center gap-2.5 border-t border-white/25 pt-4 text-white"
+            >
+              <Megaphone className="h-5 w-5 shrink-0 text-white/80" aria-hidden />
+              <span className="line-clamp-2 min-w-0 flex-1 font-semibold group-hover:underline">{bn ? pinned.titleBn : pinned.titleEn || pinned.titleBn}</span>
+              <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
+            </Link>
+          )}
+
+          {/* Credit is required by the photos' CC BY / BY-SA licences. */}
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-white/75">
+            <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            <a href="#places-title" className="font-semibold text-white/90 underline-offset-2 hover:underline">
+              {bn ? `আজকের ছবি: ${heroPlace.nameBn}` : `Today's photo: ${heroPlace.nameEn}`}
+            </a>
+            <span aria-hidden>·</span>
+            <a href={heroPlace.image.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
+              {heroPlace.image.author}, {heroPlace.image.license}
+            </a>
+          </p>
+        </div>
       </section>
 
       {/* ---------- Board body ---------- */}
@@ -155,65 +187,37 @@ export default function TodayBoard() {
 
       </div>
 
+      {/* ---------- Jobs: full width, the first section after the daily grid ---------- */}
+      <HomeJobs />
+
       {/* ---------- Places to visit ---------- */}
       <PlacesToVisit />
 
-      {/* ---------- Doctors by specialty ---------- */}
-      {specialties.length > 0 && (
-        <section aria-labelledby="spec-title">
-          <SectionHead
-            id="spec-title"
-            title={bn ? "বিভাগ অনুযায়ী ডাক্তার" : "Doctors by specialty"}
-            icon={Stethoscope}
-            href="/healthcare"
-            linkLabel={bn ? "সব ডাক্তার" : "All doctors"}
-          />
-          <div className="flex flex-wrap gap-2">
-            {specialties.map((sp) => (
-              <Link key={sp.id} href={`/healthcare?tab=doctors&specialty=${sp.id}`} className="chip min-h-[44px]">
-                {bn ? sp.nameBn : sp.name}
-                {sp.doctorCount > 0 && <span className="tabular text-ink-faint">{toBnDigits(sp.doctorCount)}</span>}
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* ---------- About Barishal: one paragraph that leads to the history page ---------- */}
+      <section aria-labelledby="about-title" className="grid gap-3 border-y border-line py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8">
+        <div>
+          <h2 id="about-title" className="lettering-semi flex items-center gap-2 text-xl text-ink sm:text-2xl">
+            <BookOpen className="h-5 w-5 shrink-0 text-brand" aria-hidden />
+            {bn ? "বরিশাল পরিচিতি" : "About Barishal"}
+          </h2>
+          <p className="mt-1 max-w-[68ch] text-ink-soft">
+            {bn
+              ? "চন্দ্রদ্বীপ রাজ্য, বাকলা, বাকেরগঞ্জ জেলা থেকে আজকের বিভাগীয় শহর: নদীর দেশের ইতিহাস, মানুষ আর গান।"
+              : "From the kingdom of Chandradwip, Bakla and Bakerganj District to today's divisional city: the history, people and songs of river country."}
+          </p>
+        </div>
+        <Link href="/barishal" className="btn-quiet justify-self-start">
+          {bn ? "বরিশালের ইতিহাস পড়ুন" : "Read Barishal's history"}
+          <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+      </section>
 
-      {/* ---------- Easy-bike fares ---------- */}
-      {fares.length > 0 && (
-        <section aria-labelledby="fare-title">
-          <SectionHead
-            id="fare-title"
-            title={bn ? "ইজি-বাইক ভাড়া" : "Easy-bike fares"}
-            icon={Bike}
-            href="/transit?tab=easybike"
-            linkLabel={bn ? "সব ভাড়া" : "All fares"}
-          />
-          <div className="overflow-hidden rounded-md border border-line">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-paper-wash text-xs text-ink-mute">
-                <tr>
-                  <th scope="col" className="px-4 py-2.5 font-medium">{bn ? "কোথা থেকে → কোথায়" : "From → To"}</th>
-                  <th scope="col" className="px-4 py-2.5 text-right font-medium">{bn ? "ভাড়া" : "Fare"}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {fares.slice(0, 5).map((f) => (
-                  <tr key={f.id}>
-                    <td className="px-4 py-3">
-                      <span className="font-semibold text-ink">{bn ? f.originBn : f.origin}</span>
-                      <ArrowRight className="mx-1.5 inline h-3.5 w-3.5 text-ink-faint" aria-hidden />
-                      <span className="text-ink-soft">{bn ? f.destinationBn : f.destination}</span>
-                    </td>
-                    <td className="tabular whitespace-nowrap px-4 py-3 text-right font-bold text-ink">
-                      {formatCurrency(f.indicativeFareMin)}–{formatCurrency(f.indicativeFareMax).replace("৳", "")}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+      {/* ---------- Doctors and easy-bike fares, side by side on desktop ---------- */}
+      {(specialties.length > 0 || fares.length > 0) && (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-8">
+          {specialties.length > 0 && <HomeDoctors specialties={specialties} />}
+          {fares.length > 0 && <HomeFares fares={fares} />}
+        </div>
       )}
     </div>
   );

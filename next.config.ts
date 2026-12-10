@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Lets a production build run next to `next dev` without sharing its output folder.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // The community feed is retired for now; send old links home. Temporary (307) so it can return later.
   async redirects() {
     return [

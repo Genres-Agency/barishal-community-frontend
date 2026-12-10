@@ -207,6 +207,20 @@ export const healthcareApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Healthcare"],
     }),
+
+    // ---------- Admin: edit the directory (needs an admin login) ----------
+    adminDoctors: builder.query<DoctorItem[], void>({
+      query: () => ({ url: "/healthcare/admin/doctors" }),
+      providesTags: ["Healthcare"],
+    }),
+    adminTests: builder.query<DiagnosticTestItem[], void>({
+      query: () => ({ url: "/healthcare/admin/diagnostic-tests" }),
+      providesTags: ["Healthcare"],
+    }),
+    adminDonors: builder.query<(BloodDonorItem & { consentToPublish: boolean; createdAt: string })[], void>({
+      query: () => ({ url: "/healthcare/admin/blood-donors" }),
+      providesTags: ["Healthcare"],
+    }),
   }),
 });
 
@@ -220,4 +234,7 @@ export const {
   useGetDiagnosticTestsQuery,
   useGetBloodDonorsQuery,
   useRegisterBloodDonorMutation,
+  useAdminDoctorsQuery,
+  useAdminTestsQuery,
+  useAdminDonorsQuery,
 } = healthcareApi;

@@ -239,3 +239,26 @@ export const PLACES: Place[] = [
 
 export const mapsHref = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+
+/**
+ * Where each photo's subject sits, so the wide hero crop keeps it in frame
+ * (CSS object-position; the hero is much wider than the 4:3 / 16:9 originals).
+ */
+const HERO_FOCUS: Record<string, string> = {
+  bhimruli: "50% 62%",
+  "bibir-pukur": "50% 58%",
+  "durga-sagar": "50% 52%",
+  guthia: "50% 42%",
+  kirtankhola: "50% 62%",
+  kuakata: "50% 64%",
+  lakutia: "50% 50%",
+  "oxford-mission": "60% 50%",
+};
+
+export const heroFocus = (id: string) => HERO_FOCUS[id] ?? "50% 50%";
+
+/** One place per Barishal (Asia/Dhaka, UTC+6) calendar day, cycling through PLACES. */
+export function placeOfTheDay(now: Date = new Date()): Place {
+  const dhakaDay = Math.floor((now.getTime() + 6 * 3_600_000) / 86_400_000);
+  return PLACES[dhakaDay % PLACES.length];
+}

@@ -16,6 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/services", 0.8, "weekly"],
     ["/services?tab=merchants", 0.6, "weekly"],
     ["/services?tab=notices", 0.8, "daily"],
+    ["/jobs", 0.8, "daily"],
+    ["/jobs/post", 0.4, "monthly"],
+    ["/barishal", 0.6, "monthly"],
     ["/advertise", 0.3, "monthly"],
   ];
   return routes.map(([path, priority, changeFrequency]) => ({
