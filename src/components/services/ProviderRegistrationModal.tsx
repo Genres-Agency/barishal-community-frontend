@@ -101,7 +101,7 @@ export default function ProviderRegistrationModal({
 
         {isSuccess ? (
           <div className="text-center py-8">
-            <div className="w-16 h-16 mx-auto mb-4 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center text-3xl">
+            <div className="w-16 h-16 mx-auto mb-4 bg-brand-100 dark:bg-brand-900/60 text-brand dark:text-brand-200 rounded-full flex items-center justify-center text-3xl">
               ✓
             </div>
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
@@ -114,7 +114,7 @@ export default function ProviderRegistrationModal({
             </p>
             <button
               onClick={handleClose}
-              className="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-medium transition-colors shadow-md shadow-teal-600/20"
+              className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-700 text-white font-medium transition-colors shadow-md"
             >
               {t.common.close}
             </button>
@@ -122,7 +122,7 @@ export default function ProviderRegistrationModal({
         ) : (
           <>
             <div className="mb-6">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 mb-2">
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-200 mb-2">
                 {isBn ? "কারিগর অন্তর্ভুক্তি" : "Trade Listing"}
               </span>
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -145,7 +145,7 @@ export default function ProviderRegistrationModal({
                     value={form.nameBn}
                     onChange={(e) => setForm({ ...form, nameBn: e.target.value })}
                     placeholder={isBn ? "যেমন: মোঃ রফিকুল ইসলাম" : "e.g. Md. Rafiqul Islam"}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                   />
                 </div>
 
@@ -158,7 +158,7 @@ export default function ProviderRegistrationModal({
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="e.g. Md. Rafiqul Islam"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                   />
                 </div>
               </div>
@@ -171,7 +171,7 @@ export default function ProviderRegistrationModal({
                   required
                   value={form.categorySlug}
                   onChange={(e) => setForm({ ...form, categorySlug: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                 >
                   <option value="">{isBn ? "ক্যাটাগরি নির্বাচন করুন" : "Select Category"}</option>
                   {categories.map((c) => (
@@ -193,7 +193,7 @@ export default function ProviderRegistrationModal({
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="017XX-XXXXXX"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                   />
                 </div>
 
@@ -206,7 +206,7 @@ export default function ProviderRegistrationModal({
                     value={form.whatsapp}
                     onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
                     placeholder="017XX-XXXXXX"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                   />
                 </div>
               </div>
@@ -234,7 +234,7 @@ export default function ProviderRegistrationModal({
                         areaBn: bnMap[val] || val,
                       });
                     }}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                   >
                     <option value="Sadar">{isBn ? "সদর রোড ও চকবাজার" : "Sadar Road & Chawkbazar"}</option>
                     <option value="Rupatali">{isBn ? "রুপাতলী ও জিরো পয়েন্ট" : "Rupatali & Zero Point"}</option>
@@ -255,7 +255,7 @@ export default function ProviderRegistrationModal({
                     max="40"
                     value={form.experienceYears}
                     onChange={(e) => setForm({ ...form, experienceYears: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                   />
                 </div>
               </div>
@@ -269,7 +269,7 @@ export default function ProviderRegistrationModal({
                   value={form.pricingNoteBn}
                   onChange={(e) => setForm({ ...form, pricingNoteBn: e.target.value })}
                   placeholder={isBn ? "যেমন: ভিজিট ফি ২০০ টাকা (কাজের পরিধি অনুযায়ী মজুরি)" : "e.g. Visit fee BDT 200"}
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                 />
               </div>
 
@@ -282,17 +282,17 @@ export default function ProviderRegistrationModal({
                   value={form.descriptionBn}
                   onChange={(e) => setForm({ ...form, descriptionBn: e.target.value })}
                   placeholder={isBn ? "যেমন: বাসাবাড়ির ওয়্যারিং, মোটর ফিটিংস, শর্টসার্কিট সমাধান..." : "Summary of services offered..."}
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                 />
               </div>
 
-              <div className="flex items-center gap-2 p-3 bg-teal-50 dark:bg-teal-950/30 rounded-xl border border-teal-200 dark:border-teal-900/50">
+              <div className="flex items-center gap-2 p-3 bg-brand-50 dark:bg-brand-900/30 rounded-xl border border-brand-200 dark:border-brand-900/50">
                 <input
                   type="checkbox"
                   id="isEmergency"
                   checked={form.isEmergency}
                   onChange={(e) => setForm({ ...form, isEmergency: e.target.checked })}
-                  className="w-4 h-4 rounded text-teal-600 focus:ring-teal-500"
+                  className="w-4 h-4 rounded text-brand focus:ring-brand"
                 />
                 <label htmlFor="isEmergency" className="text-xs font-medium text-slate-800 dark:text-slate-200">
                   {isBn
@@ -312,7 +312,7 @@ export default function ProviderRegistrationModal({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="px-6 py-2 text-sm rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-medium shadow-md shadow-teal-600/20 disabled:opacity-50 transition-colors"
+                  className="px-6 py-2 text-sm rounded-xl bg-brand hover:bg-brand-700 text-white font-medium shadow-md disabled:opacity-50 transition-colors"
                 >
                   {isLoading
                     ? isBn

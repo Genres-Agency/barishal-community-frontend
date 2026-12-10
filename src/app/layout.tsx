@@ -1,66 +1,111 @@
 import Navbar from "@/components/Navbar";
+import SiteFooter from "@/components/layout/SiteFooter";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import ReduxProvider from "@/lib/providers/ReduxProviders";
-import type { Metadata } from "next";
-import { Poppins, Tiro_Bangla } from "next/font/google";
+import { LocaleProvider } from "@/lib/i18n";
+import { SITE_DESCRIPTION_BN, SITE_NAME_BN, SITE_NAME_EN, SITE_URL } from "@/lib/site";
+import type { Metadata, Viewport } from "next";
+import { Anek_Bangla } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const tiro_bangla = Tiro_Bangla({
-  weight: "400",
-  subsets: ["bengali"],
-  variable: "--font-bangla",
+const anek = Anek_Bangla({
+  subsets: ["bengali", "latin"],
+  variable: "--font-anek",
   display: "swap",
-});
-
-const poppins = Poppins({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-english",
-  display: "swap",
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
-  title: "Barishal Community",
-  description:
-    "A vibrant community platform for the people of Barishal, fostering connections, sharing information, and building stronger relationships.",
-  keywords: [
-    "Barishal",
-    "community",
-    "barishal community",
-    "Bangladesh",
-    "local events",
-    "community platform",
-  ],
-  authors: [{ name: "Barishal Community" }],
-  openGraph: {
-    title: "Barishal Community",
-    description: "Connect with your local community in Barishal",
-    type: "website",
-    locale: "bn_BD",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME_BN} | লঞ্চ, বাস, ডাক্তার ও স্থানীয় সেবা — ${SITE_NAME_EN}`,
+    template: `%s | ${SITE_NAME_BN}`,
   },
+  description: SITE_DESCRIPTION_BN,
+  applicationName: SITE_NAME_BN,
+  keywords: [
+    "বরিশাল",
+    "বরিশাল লঞ্চ সময়সূচি",
+    "ঢাকা বরিশাল লঞ্চ",
+    "বরিশাল ডাক্তার চেম্বার",
+    "শের-ই-বাংলা মেডিকেল",
+    "নথুল্লাবাদ বাস টার্মিনাল",
+    "রূপাতলী বাস টার্মিনাল",
+    "Barishal",
+    "Barishal launch schedule",
+    "Barishal doctor list",
+    "Barishal to Kuakata",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME_BN,
+    locale: "bn_BD",
+    alternateLocale: ["en_US"],
+    title: SITE_NAME_BN,
+    description: SITE_DESCRIPTION_BN,
+    url: "/",
+  },
+  twitter: { card: "summary", title: SITE_NAME_BN, description: SITE_DESCRIPTION_BN },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: true },
 };
 
-import { LocaleProvider } from "@/lib/i18n";
+export const viewport: Viewport = {
+  themeColor: "#0A5C45",
+  width: "device-width",
+  initialScale: 1,
+};
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME_BN,
+      alternateName: SITE_NAME_EN,
+      inLanguage: ["bn-BD", "en"],
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE_URL}/search?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#org`,
+      name: SITE_NAME_BN,
+      alternateName: SITE_NAME_EN,
+      url: SITE_URL,
+      areaServed: { "@type": "AdministrativeArea", name: "Barishal Division, Bangladesh" },
+    },
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bn" className={`${tiro_bangla.variable} ${poppins.variable}`}>
-      <body className="bg-gray-50 text-gray-900 min-h-screen flex flex-col font-sans">
+    <html lang="bn" className={anek.variable}>
+      <body className="flex min-h-screen flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <ReduxProvider>
           <LocaleProvider>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-white"
+            >
+              মূল বিষয়ে যান
+            </a>
             <ErrorBoundary>
-              {/* Sticky Navbar */}
-              <div className="sticky top-0 z-50">
-                <Navbar />
-              </div>
-              <main className="flex-1 pb-16 md:pb-0">{children}</main>
+              <Navbar />
+              <main id="main" className="flex-1">
+                {children}
+              </main>
+              <SiteFooter />
             </ErrorBoundary>
-            <Toaster position="top-center" richColors />
+            <Toaster position="top-center" toastOptions={{ style: { fontFamily: "var(--font-anek)" } }} />
           </LocaleProvider>
         </ReduxProvider>
       </body>

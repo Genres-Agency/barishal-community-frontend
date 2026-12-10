@@ -85,7 +85,7 @@ export default function ReportInaccuracyModal({
 
         {isSuccess ? (
           <div className="text-center py-6">
-            <div className="w-14 h-14 mx-auto mb-3 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center text-2xl">
+            <div className="w-14 h-14 mx-auto mb-3 bg-brand-100 dark:bg-brand-900/60 text-brand dark:text-brand-200 rounded-full flex items-center justify-center text-2xl">
               ✓
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
@@ -98,7 +98,7 @@ export default function ReportInaccuracyModal({
             </p>
             <button
               onClick={handleClose}
-              className="px-6 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-medium text-sm transition-colors"
+              className="px-6 py-2 rounded-xl bg-brand hover:bg-brand-700 text-white font-medium text-sm transition-colors"
             >
               {t.common.close}
             </button>
@@ -133,7 +133,7 @@ export default function ReportInaccuracyModal({
                       ? "যেমন: নম্বরটি বন্ধ বা ভুল / দোকানটি অন্য রোডে স্থানান্তরিত হয়েছে / ফি পরিবর্তিত হয়েছে..."
                       : "e.g. Phone number changed / shop relocated / updated rates..."
                   }
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                 />
               </div>
 
@@ -147,7 +147,7 @@ export default function ReportInaccuracyModal({
                     value={reporterName}
                     onChange={(e) => setReporterName(e.target.value)}
                     placeholder={isBn ? "নাম" : "Your name"}
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                   />
                 </div>
 
@@ -160,7 +160,7 @@ export default function ReportInaccuracyModal({
                     value={reporterPhone}
                     onChange={(e) => setReporterPhone(e.target.value)}
                     placeholder="017XX-XXXXXX"
-                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand"
                   />
                 </div>
               </div>
@@ -176,7 +176,7 @@ export default function ReportInaccuracyModal({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="px-5 py-2 text-sm rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-medium shadow-md shadow-amber-600/20 disabled:opacity-50 transition-colors"
+                  className="px-5 py-2 text-sm rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-medium shadow-md disabled:opacity-50 transition-colors"
                 >
                   {isLoading
                     ? isBn

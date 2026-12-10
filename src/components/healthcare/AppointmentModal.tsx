@@ -112,7 +112,7 @@ export default function AppointmentModal({
       <DialogContent className="max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 bg-white rounded-2xl shadow-2xl">
         <DialogHeader className="border-b pb-3">
           <DialogTitle className="text-lg font-bold text-gray-900 flex items-center gap-2">
-            <User className="w-5 h-5 text-emerald-600" />
+            <User className="w-5 h-5 text-brand" />
             <span>{t.healthcare.bookSerialOnline}</span>
           </DialogTitle>
         </DialogHeader>
@@ -120,12 +120,12 @@ export default function AppointmentModal({
         {bookingResult ? (
           // Success Confirmation Screen
           <div className="py-4 space-y-4">
-            <div className="text-center bg-emerald-50 border border-emerald-200 rounded-xl p-5">
-              <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-2 animate-bounce" />
-              <h3 className="text-lg font-extrabold text-emerald-950">
+            <div className="text-center bg-brand-50 border border-brand-200 rounded-xl p-5">
+              <CheckCircle2 className="w-12 h-12 text-brand mx-auto mb-2 animate-bounce" />
+              <h3 className="text-lg font-extrabold text-brand-900">
                 {t.healthcare.bookingSuccess}
               </h3>
-              <p className="text-xs sm:text-sm text-emerald-800 mt-1">
+              <p className="text-xs sm:text-sm text-brand-800 mt-1">
                 {t.healthcare.bookingNotice}
               </p>
             </div>
@@ -133,11 +133,11 @@ export default function AppointmentModal({
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
               <div className="flex items-center justify-between pb-2 border-b">
                 <span className="text-xs text-gray-500">{t.healthcare.serialCode}</span>
-                <div className="flex items-center gap-1.5 font-mono font-bold text-emerald-700 bg-emerald-100/70 px-2.5 py-1 rounded-md text-sm">
+                <div className="flex items-center gap-1.5 font-mono font-bold text-brand-700 bg-brand-100/70 px-2.5 py-1 rounded-md text-sm">
                   <span>{bookingResult.bookingCode}</span>
                   <button
                     onClick={copyBookingCode}
-                    className="hover:text-emerald-900 transition-colors"
+                    className="hover:text-brand-900 transition-colors"
                     title="Copy Code"
                   >
                     <Copy className="w-3.5 h-3.5" />
@@ -185,11 +185,11 @@ export default function AppointmentModal({
                   </span>
                   <a
                     href={`tel:${selectedChamber.serialPhone}`}
-                    className="font-extrabold text-emerald-800 underline ml-1"
+                    className="font-extrabold text-brand-800 underline ml-1"
                   >
                     {selectedChamber.serialPhone}
                   </a>
-                  <p className="mt-1 text-[11px] text-amber-800">
+                  <p className="mt-1 text-xs text-amber-800">
                     {locale === "bn" && selectedChamber.serialInstructionBn
                       ? selectedChamber.serialInstructionBn
                       : selectedChamber.serialInstruction}
@@ -201,7 +201,7 @@ export default function AppointmentModal({
             <button
               id="btn-close-appointment-modal"
               onClick={onClose}
-              className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition-colors text-sm shadow-md"
+              className="w-full bg-brand hover:bg-brand-700 text-white font-bold py-2.5 rounded-xl transition-colors text-sm shadow-md"
             >
               {t.common.close}
             </button>
@@ -210,18 +210,18 @@ export default function AppointmentModal({
           // Appointment Request Form
           <form onSubmit={handleSubmit} className="space-y-4 py-2">
             {/* Doctor Info Card Summary */}
-            <div className="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 flex items-start gap-3">
-              <div className="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">
+            <div className="bg-brand-50/70 border border-brand-100 rounded-xl p-3 flex items-start gap-3">
+              <div className="w-10 h-10 rounded-full bg-brand text-white font-bold flex items-center justify-center shrink-0">
                 {doctor.name.charAt(0)}
               </div>
               <div className="text-xs">
-                <h4 className="font-extrabold text-emerald-950">
+                <h4 className="font-extrabold text-brand-900">
                   {locale === "bn" && doctor.nameBn ? doctor.nameBn : doctor.name}
                 </h4>
-                <p className="text-emerald-800 line-clamp-1">
+                <p className="text-brand-800 line-clamp-1">
                   {locale === "bn" && doctor.designationBn ? doctor.designationBn : doctor.designation}
                 </p>
-                <p className="text-gray-600 text-[11px]">
+                <p className="text-gray-600 text-xs">
                   {locale === "bn" && doctor.institutionBn ? doctor.institutionBn : doctor.institution}
                 </p>
               </div>
@@ -236,7 +236,7 @@ export default function AppointmentModal({
                 <select
                   value={selectedChamberId || ""}
                   onChange={(e) => setSelectedChamberId(Number(e.target.value))}
-                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs focus:ring-2 focus:ring-brand"
                 >
                   {doctor.chambers.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -252,7 +252,7 @@ export default function AppointmentModal({
             {selectedChamber && (
               <div className="bg-gray-50 border p-3 rounded-lg text-xs space-y-1.5">
                 <div className="flex items-center gap-1.5 text-gray-700">
-                  <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-brand shrink-0" />
                   <span className="font-semibold">
                     {locale === "bn" && selectedChamber.hospitalOrClinicNameBn
                       ? selectedChamber.hospitalOrClinicNameBn
@@ -276,7 +276,7 @@ export default function AppointmentModal({
                       : selectedChamber.visitingHours}
                   </span>
                 </div>
-                <div className="text-[11px] text-emerald-800 font-medium">
+                <div className="text-xs text-brand-800 font-medium">
                   {t.healthcare.newPatientFee}:{" "}
                   <span className="font-bold">{formatCurrency(selectedChamber.newPatientFee)}</span>
                   {selectedChamber.returnPatientFee && (
@@ -301,7 +301,7 @@ export default function AppointmentModal({
                   value={patientName}
                   onChange={(e) => setPatientName(e.target.value)}
                   placeholder={locale === "bn" ? "রোগীর নাম লিখুন" : "e.g. Kamal Hossain"}
-                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-brand focus:outline-none"
                 />
               </div>
 
@@ -319,7 +319,7 @@ export default function AppointmentModal({
                     value={patientAge}
                     onChange={(e) => setPatientAge(e.target.value)}
                     placeholder="35"
-                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-brand focus:outline-none"
                   />
                 </div>
 
@@ -331,7 +331,7 @@ export default function AppointmentModal({
                     id="select-patient-gender"
                     value={patientGender}
                     onChange={(e) => setPatientGender(e.target.value)}
-                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-brand focus:outline-none"
                   >
                     <option value="MALE">{locale === "bn" ? "পুরুষ" : "Male"}</option>
                     <option value="FEMALE">{locale === "bn" ? "নারী" : "Female"}</option>
@@ -351,7 +351,7 @@ export default function AppointmentModal({
                   value={patientPhone}
                   onChange={(e) => setPatientPhone(e.target.value)}
                   placeholder="017XXXXXXXX"
-                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-brand focus:outline-none"
                 />
               </div>
 
@@ -366,7 +366,7 @@ export default function AppointmentModal({
                   min={new Date().toISOString().split("T")[0]}
                   value={appointmentDate}
                   onChange={(e) => setAppointmentDate(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-brand focus:outline-none"
                 />
               </div>
 
@@ -384,13 +384,13 @@ export default function AppointmentModal({
                       ? "উপসর্গ বা শারীরিক সমস্যা সংক্ষেপে লিখুন..."
                       : "Brief description of symptoms or health problem..."
                   }
-                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-brand focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Transparency Note */}
-            <div className="bg-amber-50 border border-amber-200 text-amber-800 text-[11px] p-2.5 rounded-lg flex items-start gap-2">
+            <div className="bg-amber-50 border border-amber-200 text-amber-800 text-xs p-2.5 rounded-lg flex items-start gap-2">
               <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
               <span>
                 {locale === "bn"
@@ -412,7 +412,7 @@ export default function AppointmentModal({
                 id="btn-submit-appointment"
                 type="submit"
                 disabled={isLoading}
-                className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-colors shadow-sm"
+                className="px-5 py-2 bg-brand hover:bg-brand-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-colors shadow-sm"
               >
                 {isLoading ? t.common.loading : t.healthcare.requestSerial}
               </button>

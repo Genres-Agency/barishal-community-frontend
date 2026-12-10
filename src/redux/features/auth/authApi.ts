@@ -1,17 +1,8 @@
 import { baseApi } from "../../api/baseApi";
 
+/** Admin sign-in only. Accounts are created by a super admin, so there is no register endpoint here. */
 const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    // register a new user
-    register: builder.mutation({
-      query: (userInfo) => ({
-        url: "/auth/register",
-        method: "POST",
-        body: userInfo,
-      }),
-    }),
-
-    // Login a new user
     login: builder.mutation({
       query: (userInfo) => ({
         url: "/auth/login",
@@ -19,7 +10,7 @@ const authApi = baseApi.injectEndpoints({
         body: userInfo,
       }),
     }),
-    // Get User Profile
+    // The signed-in admin's own account
     getUser: builder.query({
       query: () => ({
         url: "/users/me",
@@ -27,15 +18,6 @@ const authApi = baseApi.injectEndpoints({
       }),
       providesTags: ["User"],
     }),
-    // Get Single User
-    getAuthor: builder.query({
-      query: (id) => ({
-        url: `/users/${id}`,
-        method: "GET",
-      }),
-      providesTags: ["User"],
-    }),
-    // logout
     logout: builder.mutation({
       query: () => ({
         url: "/auth/logout",
@@ -46,10 +28,4 @@ const authApi = baseApi.injectEndpoints({
   }),
 });
 
-export const {
-  useLoginMutation,
-  useRegisterMutation,
-  useGetUserQuery,
-  useGetAuthorQuery,
-  useLogoutMutation,
-} = authApi;
+export const { useLoginMutation, useGetUserQuery, useLogoutMutation } = authApi;

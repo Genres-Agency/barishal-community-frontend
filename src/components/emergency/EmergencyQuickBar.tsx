@@ -2,104 +2,76 @@
 
 import React, { useState } from "react";
 import { useLocale } from "@/lib/i18n";
-import { PhoneCall, AlertTriangle, ChevronDown, ChevronUp, ShieldAlert, HeartPulse, Flame, Phone } from "lucide-react";
+import { HELPLINES, telHref } from "@/lib/site";
+import { Ambulance, ChevronDown, Flame, Hospital, PhoneCall, ShieldAlert, Siren } from "lucide-react";
+import { cn } from "@/lib/utils";
 
+const ICONS = { siren: Siren, hospital: Hospital, ambulance: Ambulance, police: ShieldAlert, fire: Flame } as const;
+
+/** Persistent helpline strip: red is reserved for this and other live states. */
 export default function EmergencyQuickBar() {
-  const { t, locale } = useLocale();
-  const [isOpen, setIsOpen] = useState(false);
-
-  const emergencyContacts = [
-    {
-      title: locale === "bn" ? "শের-ই-বাংলা মেডিকেল (SBMCH) জরুরি বিভাগ" : "SBMCH Hospital Emergency Casualty",
-      phone: "01712-000000",
-      icon: HeartPulse,
-      badge: locale === "bn" ? "২৪/৭ খোলা" : "24/7 Open",
-      badgeColor: "bg-red-100 text-red-700",
-    },
-    {
-      title: locale === "bn" ? "বরিশাল অ্যাম্বুলেন্স সার্ভিস" : "Barishal Ambulance Service",
-      phone: "01711-123456",
-      icon: ShieldAlert,
-      badge: locale === "bn" ? "জরুরি অ্যাম্বুলেন্স" : "Emergency Ambulance",
-      badgeColor: "bg-amber-100 text-amber-700",
-    },
-    {
-      title: locale === "bn" ? "বরিশাল মেট্রোপলিটন পুলিশ কন্ট্রোল রুম" : "Barishal Metropolitan Police",
-      phone: "01713-374256",
-      icon: Phone,
-      badge: locale === "bn" ? "পুলিশ কন্ট্রোল" : "Police Control",
-      badgeColor: "bg-blue-100 text-blue-700",
-    },
-    {
-      title: locale === "bn" ? "ফায়ার সার্ভিস ও সিভিল ডিফেন্স বরিশাল" : "Fire Service & Civil Defence",
-      phone: "0431-62222",
-      icon: Flame,
-      badge: locale === "bn" ? "ফায়ার স্টেশন" : "Fire Station",
-      badgeColor: "bg-orange-100 text-orange-700",
-    },
-  ];
+  const { locale, toBnDigits } = useLocale();
+  const [open, setOpen] = useState(false);
+  const isBn = locale === "bn";
 
   return (
-    <div className="bg-red-50 border-b border-red-200 text-xs sm:text-sm">
-      <div className="container mx-auto px-4 py-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-red-700 font-medium">
-            <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
-            </span>
-            <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
-            <span className="font-semibold">{t.emergency.sbmchHospital}:</span>
-            <a
-              href={`tel:${t.emergency.sbmchPhone}`}
-              className="inline-flex items-center gap-1 font-bold text-red-800 bg-red-100 hover:bg-red-200 px-2 py-0.5 rounded transition-colors"
-            >
-              <PhoneCall className="w-3.5 h-3.5" />
-              <span>{t.emergency.sbmchPhone}</span>
-            </a>
-          </div>
+    <div className="border-b border-lal-100 bg-lal-50 text-lal-800">
+      <div className="container flex min-h-[44px] items-center gap-2 text-sm">
+        <Siren className="h-[18px] w-[18px] shrink-0 text-lal" aria-hidden />
+        <span className="font-semibold">{isBn ? "জরুরি" : "Emergency"}</span>
 
-          <button
-            id="emergency-drawer-toggle"
-            onClick={() => setIsOpen(!isOpen)}
-            className="flex items-center gap-1 text-red-700 hover:text-red-900 font-medium ml-2 py-1 px-2 rounded hover:bg-red-100/60 transition-colors"
-            aria-expanded={isOpen}
-          >
-            <span>{locale === "bn" ? "সব জরুরি হেল্পলাইন" : "All Helplines"}</span>
-            {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
-        </div>
+        <a
+          href="tel:999"
+          className="inline-flex h-8 items-center gap-1.5 rounded-md bg-lal px-2.5 font-bold text-white hover:bg-lal-700"
+        >
+          <PhoneCall className="h-3.5 w-3.5" aria-hidden />
+          <span className="tabular">{toBnDigits("999")}</span>
+        </a>
 
-        {isOpen && (
-          <div className="mt-2 pt-2 border-t border-red-200 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 pb-1">
-            {emergencyContacts.map((c, i) => {
-              const Icon = c.icon;
+        <span className="hidden truncate text-lal-800 sm:inline">
+          {isBn ? "পুলিশ, ফায়ার সার্ভিস, অ্যাম্বুলেন্স" : "Police, fire, ambulance"}
+        </span>
+
+        <button
+          id="emergency-drawer-toggle"
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="helpline-list"
+          className="ml-auto inline-flex h-8 shrink-0 items-center gap-1 rounded-md px-2 font-semibold hover:bg-lal-100"
+        >
+          {isBn ? "সব হেল্পলাইন" : "All helplines"}
+          <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} aria-hidden />
+        </button>
+      </div>
+
+      {open && (
+        <div id="helpline-list" className="container pb-3">
+          <ul className="ruled overflow-hidden rounded-md border border-lal-100 bg-paper text-ink sm:grid sm:grid-cols-2 sm:gap-px sm:bg-lal-100 sm:[&>*+*]:border-t-0 lg:grid-cols-3">
+            {HELPLINES.map((h) => {
+              const Icon = ICONS[h.icon];
               return (
-                <div key={i} className="bg-white p-2.5 rounded-lg border border-red-100 shadow-sm flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-1 mb-1">
-                      <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${c.badgeColor}`}>
-                        {c.badge}
-                      </span>
-                    </div>
-                    <p className="font-medium text-gray-800 text-xs line-clamp-1 flex items-center gap-1.5">
-                      <Icon className="w-3.5 h-3.5 text-red-600 shrink-0" />
-                      {c.title}
+                <li key={h.id} className="flex items-center gap-3 bg-paper px-4 py-3">
+                  <Icon className="h-5 w-5 shrink-0 text-lal" aria-hidden />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold">{isBn ? h.nameBn : h.nameEn}</p>
+                    <p className="text-xs text-ink-mute">
+                      {isBn ? h.noteBn : h.noteEn}
+                      {"placeholder" in h && h.placeholder && (
+                        <span className="ml-1 font-semibold text-lal-700">· {isBn ? "নম্বর যাচাই বাকি" : "number unverified"}</span>
+                      )}
                     </p>
                   </div>
-                  <a
-                    href={`tel:${c.phone}`}
-                    className="mt-2 w-full flex items-center justify-center gap-1.5 py-1.5 px-2 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs rounded transition-colors"
-                  >
-                    <PhoneCall className="w-3 h-3" />
-                    <span>{t.common.callNow}: {c.phone}</span>
+                  <a href={telHref(h.phone)} className="btn-urgent min-h-[40px] shrink-0 px-3 text-sm">
+                    <PhoneCall className="h-4 w-4" aria-hidden />
+                    <span className="tabular">{toBnDigits(h.phone)}</span>
                   </a>
-                </div>
+                </li>
               );
             })}
-          </div>
-        )}
-      </div>
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

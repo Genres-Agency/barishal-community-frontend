@@ -31,7 +31,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
     if (this.state.hasError) {
       return (
         <div className="flex flex-col items-center justify-center min-h-[400px] p-6 text-center">
-          <AlertTriangle className="w-12 h-12 text-red-500 mb-4" />
+          <AlertTriangle className="w-12 h-12 text-lal mb-4" />
           <h2 className="text-xl font-semibold mb-2">কিছু একটা ভুল হয়েছে</h2>
           <p className="text-gray-600 mb-4">
             দুঃখিত, একটি ত্রুটি ঘটেছে। আবার চেষ্টা করুন।

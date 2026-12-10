@@ -81,13 +81,13 @@ const baseQueryWithRefreshToken: BaseQueryFn<
     const data = await res.json();
     console.log("data==>", data);
 
-    if (data?.data?.accessToken) {
+    if (data?.accessToken) {
       const user = (api.getState() as RootState).auth.user;
 
       api.dispatch(
         setUser({
           user,
-          token: data.data.accessToken,
+          token: data.accessToken,
         })
       );
 
@@ -103,6 +103,6 @@ const baseQueryWithRefreshToken: BaseQueryFn<
 export const baseApi = createApi({
   reducerPath: "baseApi",
   baseQuery: baseQueryWithRefreshToken,
-  tagTypes: ["Admin", "User", "Post", "Category", "Hashtag", "Like", "Comment", "Transit", "Healthcare", "Services"],
+  tagTypes: ["Admin", "User", "Post", "Category", "Hashtag", "Like", "Comment", "Transit", "Healthcare", "Services", "Sponsored"],
   endpoints: () => ({}),
 });

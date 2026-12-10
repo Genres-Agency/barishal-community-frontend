@@ -1,29 +1,26 @@
-import React from "react";
 import type { Metadata } from "next";
 import ServicesHub from "@/components/services/ServicesHub";
 
 export const metadata: Metadata = {
-  title: "বরিশাল স্থানীয় সেবা, ব্যবসায়ী ও নোটিশবোর্ড | Barishal Services & Noticeboard",
+  title: "মিস্ত্রি, দোকান ও নোটিশবোর্ড — বরিশাল স্থানীয় সেবা",
   description:
-    "বরিশালের নির্ভরযোগ্য ইলেকট্রিশিয়ান, প্লাম্বার, এসি টেকনিশিয়ান, ঘোষ মিষ্টান্ন ও পোর্ট রোড ইলিশ মোকামসহ স্থানীয় ব্যবসায়িক প্রতিষ্ঠান এবং বিআইডব্লিউটিএ ও সিটি কর্পোরেশনের জরুরি নোটিশবোর্ড।",
+    "বরিশালের যাচাই করা ইলেকট্রিশিয়ান, প্লাম্বার, এসি মিস্ত্রি; ঐতিহ্যবাহী মিষ্টির দোকান ও পোর্ট রোডের ইলিশ মোকাম; বিআইডব্লিউটিএ ও সিটি কর্পোরেশনের নোটিশ।",
   keywords: [
-    "Barishal Local Services",
     "বরিশাল ইলেকট্রিশিয়ান",
     "বরিশাল প্লাম্বার",
-    "Ghosh Sweets Barishal",
-    "ঘোষ মিষ্টান্ন ভাণ্ডার",
-    "Port Road Ilish Mokam",
-    "পোর্ট রোড ইলিশ মোকাম",
-    "Barishal City Noticeboard",
-    "BIWTA Barishal Signal",
     "বরিশাল নোটিশবোর্ড",
+    "পোর্ট রোড ইলিশ মোকাম",
+    "BIWTA Barishal notice",
+    "Barishal local services",
   ],
+  alternates: { canonical: "/services" },
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+  const { tab } = await searchParams;
   return (
-    <div className="container mx-auto px-4 py-6 max-w-6xl">
-      <ServicesHub />
+    <div className="container py-5 sm:py-8">
+      <ServicesHub initialTab={tab || "providers"} />
     </div>
   );
 }

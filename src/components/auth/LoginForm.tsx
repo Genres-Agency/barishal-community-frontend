@@ -1,135 +1,91 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Eye, EyeOff, LogIn } from "lucide-react";
+import { toast } from "sonner";
+import { useLocale } from "@/lib/i18n";
 import { useLoginMutation } from "@/redux/features/auth/authApi";
 import { setUser } from "@/redux/features/auth/authSlice";
 import { useAppDispatch } from "@/redux/hooks";
 import { verifyToken } from "@/utils/verifyToken";
-// import Cookies from "js-cookie";
-import { Eye, EyeOff, Facebook, Github } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { toast } from "sonner";
 
+/** Admin sign-in. The backend refuses non-admin accounts with 403. */
 export default function LoginForm() {
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [email, setEmail] = useState<string>("");
-  const [password, setPassword] = useState<string>("");
-  const [isPasswordVisible, setIsPasswordVisible] = useState<boolean>(false);
+  const { locale } = useLocale();
+  const bn = locale === "bn";
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const dispatch = useAppDispatch();
-  const navigate = useRouter();
-
-  const [login] = useLoginMutation();
+  const router = useRouter();
+  const [login, { isLoading }] = useLoginMutation();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsLoading(true);
-    const data = { email, password };
-    const toastId = toast.loading("Logging in");
+    const toastId = toast.loading(bn ? "সাইন ইন হচ্ছে…" : "Signing in…");
     try {
-      const result = await login(data);
-      const user = verifyToken(result?.data?.token);
-      dispatch(setUser({ user: user, token: result?.data?.token }));
-      if (user) {
-        navigate.push("/profile");
-      }
-
-      toast.success("Logged in", { id: toastId, duration: 2000 });
-      // Reset input fields after successful login
-      setEmail("");
-      setPassword("");
+      const { accessToken } = await login({ email: email.trim(), password }).unwrap();
+      dispatch(setUser({ user: verifyToken(accessToken), token: accessToken }));
+      toast.success(bn ? "সাইন ইন হয়েছে" : "Signed in", { id: toastId, duration: 2000 });
+      router.push("/admin/notices");
     } catch (error: any) {
-      toast.error("Something went wrong", { id: toastId, duration: 2000 });
-      // Reset input fields after successful login
-      setEmail("");
+      const message =
+        error?.status === 401
+          ? bn ? "ইমেইল বা পাসওয়ার্ড ভুল" : "Wrong email or password"
+          : error?.status === 403
+            ? bn ? "এই অ্যাকাউন্টটি অ্যাডমিন নয়। সাইন ইন শুধু অ্যাডমিনদের জন্য।" : "This account isn't an admin. Sign-in is for admins only."
+            : bn ? "সাইন ইন করা যায়নি, আবার চেষ্টা করুন" : "Could not sign in, please try again";
+      // The shared API layer already toasts 403s with the server's English text; replace it with ours.
+      toast.dismiss();
+      toast.error(message, { duration: 4000 });
       setPassword("");
-    } finally {
-      setIsLoading(false);
     }
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>লগইন করুন</CardTitle>
-        <CardDescription>আপনার একাউন্টে প্রবেশ করুন</CardDescription>
-      </CardHeader>
-      <form onSubmit={handleSubmit}>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="register-email">ইমেইল</Label>
-            <Input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="example@mail.com"
-              required
-            />
-          </div>
-          <div className="space-y-2 relative">
-            <Label htmlFor="register-password">পাসওয়ার্ড</Label>
-            <Input
-              id="password"
-              onChange={(e) => setPassword(e.target.value)}
-              value={password}
-              placeholder="********"
-              type={isPasswordVisible ? "text" : "password"} // Toggle the input type
-              required
-            />
-            <button
-              type="button"
-              onClick={() => setIsPasswordVisible(!isPasswordVisible)}
-              className="absolute right-3 pt-3 top-1/2 transform -translate-y-1/2"
-            >
-              {isPasswordVisible ? (
-                <EyeOff className="w-5 h-5 text-gray-500" />
-              ) : (
-                <Eye className="w-5 h-5 text-gray-500" />
-              )}
-            </button>
-          </div>
-          <Button variant="link" className="px-0 text-sm">
-            পাসওয়ার্ড ভুলে গেছেন?
-          </Button>
-        </CardContent>
-        <CardFooter className="flex flex-col space-y-4">
-          <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? "লগইন হচ্ছে..." : "লগইন"}
-          </Button>
-          <div className="relative w-full">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-2 text-gray-500">অথবা</span>
-            </div>
-          </div>
-          <div className="flex gap-4 w-full">
-            <Link href={`${process.env.NEXT_PUBLIC_BASE_URL}/auth/google`}>
-              <Button variant="outline" className="w-full" type="button">
-                <Facebook className="mr-2 h-4 w-4" />
-                Google
-              </Button>
-            </Link>
-            <Button variant="outline" className="w-full" type="button">
-              <Github className="mr-2 h-4 w-4" />
-              Github
-            </Button>
-          </div>
-        </CardFooter>
-      </form>
-    </Card>
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-md border border-line p-5 sm:p-6">
+      <div>
+        <h1 className="lettering-semi text-2xl text-ink">{bn ? "অ্যাডমিন সাইন ইন" : "Admin sign-in"}</h1>
+      </div>
+      <label className="block">
+        <span className="mb-1 block text-sm font-semibold text-ink">{bn ? "ইমেইল" : "Email"}</span>
+        <input
+          id="email"
+          type="email"
+          autoComplete="username"
+          className="field"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+      </label>
+      <label className="block">
+        <span className="mb-1 block text-sm font-semibold text-ink">{bn ? "পাসওয়ার্ড" : "Password"}</span>
+        <span className="relative block">
+          <input
+            id="password"
+            type={showPassword ? "text" : "password"}
+            autoComplete="current-password"
+            className="field pr-11"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((v) => !v)}
+            className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-ink-mute hover:text-ink"
+            aria-label={showPassword ? (bn ? "পাসওয়ার্ড লুকান" : "Hide password") : bn ? "পাসওয়ার্ড দেখুন" : "Show password"}
+          >
+            {showPassword ? <EyeOff className="h-5 w-5" aria-hidden /> : <Eye className="h-5 w-5" aria-hidden />}
+          </button>
+        </span>
+      </label>
+      <button type="submit" className="btn-primary w-full" disabled={isLoading}>
+        <LogIn className="h-4 w-4" aria-hidden />
+        {isLoading ? (bn ? "সাইন ইন হচ্ছে…" : "Signing in…") : bn ? "সাইন ইন" : "Sign in"}
+      </button>
+    </form>
   );
 }

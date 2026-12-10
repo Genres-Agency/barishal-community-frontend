@@ -3,70 +3,38 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Compass, Stethoscope, Wrench, Menu } from "lucide-react";
-import { useLocale } from "@/lib/i18n";
+import { useNavItems } from "./useNavItems";
+import { cn } from "@/lib/utils";
 
-interface MobileBottomNavProps {
-  onOpenMenu?: () => void;
-}
-
-export default function MobileBottomNav({ onOpenMenu }: MobileBottomNavProps) {
+export default function MobileBottomNav() {
   const pathname = usePathname();
-  const { t } = useLocale();
-
-  const navItems = [
-    {
-      label: t.navigation.home,
-      href: "/",
-      icon: Home,
-      isActive: pathname === "/",
-    },
-    {
-      label: t.navigation.mobility,
-      href: "/transit",
-      icon: Compass,
-      isActive: pathname.startsWith("/transit"),
-    },
-    {
-      label: t.navigation.healthcare,
-      href: "/healthcare",
-      icon: Stethoscope,
-      isActive: pathname.startsWith("/healthcare"),
-    },
-    {
-      label: t.navigation.services,
-      href: "/services",
-      icon: Wrench,
-      isActive: pathname.startsWith("/services"),
-    },
-  ];
+  const items = useNavItems();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 md:hidden shadow-lg safe-bottom">
-      <div className="grid grid-cols-5 h-16 items-center px-1">
-        {navItems.map((item, idx) => {
+    <nav
+      aria-label="Bottom"
+      className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper md:hidden"
+    >
+      <div className="grid h-16 grid-cols-4">
+        {items.map((item) => {
           const Icon = item.icon;
+          const active = item.match(pathname);
           return (
             <Link
-              key={idx}
+              key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center py-1 rounded-md transition-colors ${
-                item.isActive ? "text-emerald-700 font-semibold" : "text-gray-500 hover:text-gray-900"
-              }`}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "relative flex flex-col items-center justify-center gap-0.5 text-[0.8125rem] font-semibold leading-tight",
+                active ? "text-brand" : "text-ink-mute"
+              )}
             >
-              <Icon className={`w-5 h-5 ${item.isActive ? "text-emerald-700 stroke-[2.5]" : ""}`} />
-              <span className="text-[10px] mt-1 truncate max-w-[64px]">{item.label}</span>
+              {active && <span aria-hidden className="absolute inset-x-4 top-0 h-[3px] rounded-b-sm bg-brand" />}
+              <Icon className="h-[22px] w-[22px]" strokeWidth={active ? 2.4 : 2} aria-hidden />
+              <span className="max-w-full truncate px-1">{item.label}</span>
             </Link>
           );
         })}
-
-        <button
-          onClick={onOpenMenu}
-          className="flex flex-col items-center justify-center py-1 text-gray-500 hover:text-gray-900 transition-colors"
-        >
-          <Menu className="w-5 h-5" />
-          <span className="text-[10px] mt-1">{t.common.language === "Language" ? "Menu" : "মেনু"}</span>
-        </button>
       </div>
     </nav>
   );

@@ -48,7 +48,7 @@ export default function SerialTrackerModal({
       case "CONFIRMED":
         return {
           label: locale === "bn" ? "নিশ্চিতকৃত" : "Confirmed",
-          cls: "bg-emerald-100 text-emerald-800 border-emerald-300",
+          cls: "bg-brand-100 text-brand-800 border-brand-200",
         };
       case "COMPLETED":
         return {
@@ -58,7 +58,7 @@ export default function SerialTrackerModal({
       case "CANCELLED":
         return {
           label: locale === "bn" ? "বাতিল" : "Cancelled",
-          cls: "bg-red-100 text-red-800 border-red-300",
+          cls: "bg-lal-100 text-lal-800 border-lal-100",
         };
       default:
         return {
@@ -73,7 +73,7 @@ export default function SerialTrackerModal({
       <DialogContent className="max-w-md w-full p-4 sm:p-6 bg-white rounded-2xl shadow-2xl">
         <DialogHeader className="border-b pb-3">
           <DialogTitle className="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
-            <FileSearch className="w-5 h-5 text-emerald-600" />
+            <FileSearch className="w-5 h-5 text-brand" />
             <span>{t.healthcare.trackSerial}</span>
           </DialogTitle>
         </DialogHeader>
@@ -90,13 +90,13 @@ export default function SerialTrackerModal({
                   ? "বুকিং কোড (উদাঃ BSL-DOC-1-XXXX) বা ফোন নম্বর..."
                   : "Booking Code or Phone..."
               }
-              className="flex-1 px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+              className="flex-1 px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-brand focus:outline-none"
             />
             <button
               id="btn-submit-tracker"
               type="submit"
               disabled={isLoading || !queryCode.trim()}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 bg-brand hover:bg-brand-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5"
             >
               <Search className="w-4 h-4" />
               <span>{locale === "bn" ? "খুঁজুন" : "Search"}</span>
@@ -111,8 +111,8 @@ export default function SerialTrackerModal({
         )}
 
         {isError && (
-          <div className="my-4 p-3 bg-red-50 border border-red-200 text-red-800 rounded-lg text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+          <div className="my-4 p-3 bg-lal-50 border border-lal-100 text-lal-800 rounded-lg text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-lal shrink-0" />
             <span>
               {locale === "bn"
                 ? "এই কোড বা নম্বরে কোনো সিরিয়াল পাওয়া যায়নি।"
@@ -125,15 +125,15 @@ export default function SerialTrackerModal({
           <div className="mt-4 bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b">
               <div>
-                <span className="text-[10px] text-gray-500 uppercase tracking-wider block">
+                <span className="text-xs text-gray-500 uppercase tracking-wider block">
                   {t.healthcare.serialCode}
                 </span>
-                <span className="font-mono font-bold text-emerald-800 text-sm">
+                <span className="font-mono font-bold text-brand-800 text-sm">
                   {appointment.bookingCode}
                 </span>
               </div>
               <span
-                className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
+                className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${
                   getStatusBadge(appointment.status).cls
                 }`}
               >
@@ -143,13 +143,13 @@ export default function SerialTrackerModal({
 
             <div className="grid grid-cols-2 gap-2 text-xs py-1">
               <div>
-                <span className="text-gray-500 block text-[11px]">{t.healthcare.serialNumber}:</span>
+                <span className="text-gray-500 block text-xs">{t.healthcare.serialNumber}:</span>
                 <span className="font-extrabold text-base text-gray-900">
                   #{toBnDigits(appointment.estimatedSerialNo || 1)}
                 </span>
               </div>
               <div>
-                <span className="text-gray-500 block text-[11px]">{t.healthcare.patientName}:</span>
+                <span className="text-gray-500 block text-xs">{t.healthcare.patientName}:</span>
                 <span className="font-bold text-gray-800 truncate block">
                   {appointment.patientName}
                 </span>
@@ -157,12 +157,12 @@ export default function SerialTrackerModal({
             </div>
 
             <div className="text-xs pt-2 border-t space-y-1">
-              <p className="font-semibold text-emerald-900">
+              <p className="font-semibold text-brand-900">
                 {locale === "bn" && appointment.doctor.nameBn
                   ? appointment.doctor.nameBn
                   : appointment.doctor.name}
               </p>
-              <p className="text-gray-600 text-[11px] flex items-center gap-1">
+              <p className="text-gray-600 text-xs flex items-center gap-1">
                 <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                 <span>
                   {locale === "bn" && appointment.chamber.hospitalOrClinicNameBn
@@ -170,7 +170,7 @@ export default function SerialTrackerModal({
                     : appointment.chamber.hospitalOrClinicName}
                 </span>
               </p>
-              <p className="text-gray-600 text-[11px] flex items-center gap-1">
+              <p className="text-gray-600 text-xs flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                 <span>
                   {new Date(appointment.appointmentDate).toLocaleDateString(
@@ -178,7 +178,7 @@ export default function SerialTrackerModal({
                     { weekday: "short", month: "short", day: "numeric" },
                   )}
                 </span>
-                <span className="ml-2 font-medium text-emerald-700">
+                <span className="ml-2 font-medium text-brand-700">
                   ({appointment.chamber.visitingHours})
                 </span>
               </p>

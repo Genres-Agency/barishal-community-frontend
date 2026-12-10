@@ -72,7 +72,7 @@ export default function BloodDonorModal({ isOpen, onClose }: BloodDonorModalProp
       <DialogContent className="max-w-md w-full p-4 sm:p-6 bg-white rounded-2xl shadow-2xl">
         <DialogHeader className="border-b pb-3">
           <DialogTitle className="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
-            <Heart className="w-5 h-5 text-red-600 fill-red-600" />
+            <Heart className="w-5 h-5 text-lal fill-lal" />
             <span>{t.healthcare.registerAsDonor}</span>
           </DialogTitle>
         </DialogHeader>
@@ -89,7 +89,7 @@ export default function BloodDonorModal({ isOpen, onClose }: BloodDonorModalProp
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Tanvir Ahmed"
-              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-red-500 focus:outline-none"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-lal focus:outline-none"
             />
           </div>
 
@@ -102,7 +102,7 @@ export default function BloodDonorModal({ isOpen, onClose }: BloodDonorModalProp
                 id="select-donor-blood-group"
                 value={bloodGroup}
                 onChange={(e) => setBloodGroup(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-red-500 focus:outline-none font-bold text-red-700"
+                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-lal focus:outline-none font-bold text-lal-700"
               >
                 {["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"].map((bg) => (
                   <option key={bg} value={bg}>
@@ -120,7 +120,7 @@ export default function BloodDonorModal({ isOpen, onClose }: BloodDonorModalProp
                 id="select-donor-area"
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-red-500 focus:outline-none"
+                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-lal focus:outline-none"
               >
                 <option value="Barishal Sadar">{locale === "bn" ? "বরিশাল সদর" : "Barishal Sadar"}</option>
                 <option value="Rupatali">{locale === "bn" ? "রুপাতলী" : "Rupatali"}</option>
@@ -145,7 +145,7 @@ export default function BloodDonorModal({ isOpen, onClose }: BloodDonorModalProp
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="017XXXXXXXX"
-              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-red-500 focus:outline-none"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-lal focus:outline-none"
             />
           </div>
 
@@ -159,7 +159,7 @@ export default function BloodDonorModal({ isOpen, onClose }: BloodDonorModalProp
               max={new Date().toISOString().split("T")[0]}
               value={lastDonationDate}
               onChange={(e) => setLastDonationDate(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-red-500 focus:outline-none"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-lal focus:outline-none"
             />
           </div>
 
@@ -172,7 +172,7 @@ export default function BloodDonorModal({ isOpen, onClose }: BloodDonorModalProp
                 required
                 checked={consent}
                 onChange={(e) => setConsent(e.target.checked)}
-                className="mt-0.5 rounded text-red-600 focus:ring-red-500 h-4 w-4 border-gray-300"
+                className="mt-0.5 rounded text-lal focus:ring-lal h-4 w-4 border-gray-300"
               />
               <span>
                 {locale === "bn"
@@ -194,7 +194,7 @@ export default function BloodDonorModal({ isOpen, onClose }: BloodDonorModalProp
               id="btn-submit-donor-register"
               type="submit"
               disabled={isLoading || !consent}
-              className="px-5 py-2 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-colors shadow-sm"
+              className="px-5 py-2 bg-lal hover:bg-lal-700 disabled:opacity-50 text-white rounded-lg text-xs font-bold transition-colors shadow-sm"
             >
               {isLoading ? t.common.loading : t.healthcare.registerAsDonor}
             </button>

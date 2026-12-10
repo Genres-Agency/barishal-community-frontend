@@ -94,6 +94,30 @@ export interface RideShareItem {
   createdAt: string;
 }
 
+export interface DirectoryCounter {
+  id: number;
+  name: string;
+  nameBn: string;
+  terminal: string;
+  address?: string | null;
+  phone: string;
+  isPrimary: boolean;
+}
+
+export interface DirectoryOperator {
+  id: number;
+  name: string;
+  nameBn: string;
+  transitType: "BUS" | "LAUNCH" | null;
+  ticketUrl: string | null;
+  websiteUrl?: string | null;
+  notesBn?: string | null;
+  verificationStatus: string;
+  lastVerifiedAt?: string | null;
+  counters: DirectoryCounter[];
+  routes: { origin: string; originBn: string; destination: string; destinationBn: string; terminal: string }[];
+}
+
 export const transitApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getTransitSchedules: builder.query<TransitScheduleItem[], { type?: string; terminal?: string; search?: string }>({
@@ -102,6 +126,11 @@ export const transitApi = baseApi.injectEndpoints({
         method: "GET",
         params,
       }),
+    }),
+    getTransitDirectory: builder.query<DirectoryOperator[], { type?: "BUS" | "LAUNCH"; q?: string }>({
+      query: (params) => ({ url: "/transit/directory", params }),
+      transformResponse: (r: any) => (r && !Array.isArray(r) && Array.isArray(r.data) ? r.data : r),
+      providesTags: ["Transit"],
     }),
     getFareGuide: builder.query<FareGuideItem[], void>({
       query: () => ({
@@ -134,6 +163,7 @@ export const transitApi = baseApi.injectEndpoints({
 
 export const {
   useGetTransitSchedulesQuery,
+  useGetTransitDirectoryQuery,
   useGetFareGuideQuery,
   useGetKuakataPlanQuery,
   useGetRideSharesQuery,

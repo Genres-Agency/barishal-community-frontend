@@ -1,34 +1,23 @@
 "use client";
 
 import LoginForm from "@/components/auth/LoginForm";
-import RegisterForm from "@/components/auth/RegisterForm";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import Wordmark from "@/components/brand/Wordmark";
+import { useLocale } from "@/lib/i18n";
 
+/** Admin sign-in. Residents never need an account: every request on the site works without one. */
 export default function AuthPage() {
+  const { locale } = useLocale();
+  const bn = locale === "bn";
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center mt-16 lg:mt-20 p-4">
-      <div className="w-full max-w-[400px]">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
-            বরিশাল কমিউনিটি
-          </h1>
-          <p className="text-gray-600">আপনার কমিউনিটিতে স্বাগতম</p>
+    <div className="container flex justify-center py-10 sm:py-16">
+      <div className="w-full max-w-[420px]">
+        <div className="mb-8 text-center">
+          <Wordmark locale={locale} size="lg" />
+          <p className="mt-3 text-ink-soft">
+            {bn ? "শুধু অ্যাডমিনদের জন্য। সাধারণ ব্যবহারে কোনো অ্যাকাউন্ট লাগে না।" : "For admins only. You don't need an account to use the site."}
+          </p>
         </div>
-
-        <Tabs defaultValue="login" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 mb-4">
-            <TabsTrigger value="login">লগইন</TabsTrigger>
-            <TabsTrigger value="register">রেজিস্টার</TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="login">
-            <LoginForm />
-          </TabsContent>
-
-          <TabsContent value="register">
-            <RegisterForm />
-          </TabsContent>
-        </Tabs>
+        <LoginForm />
       </div>
     </div>
   );

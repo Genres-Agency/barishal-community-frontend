@@ -2,148 +2,217 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Main page scrollbar styling */
-html::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
-}
-
-html::-webkit-scrollbar-track {
-  background: transparent;
-  border-radius: 6px;
-}
-
-html::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 6px;
-  border: 3px solid transparent;
-  background-clip: padding-box;
-  transition: background 0.2s ease;
-}
-
-html::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.3);
-  border: 3px solid transparent;
-  background-clip: padding-box;
-}
-
-/* Section scrollbar styling */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 4px;
-  transition: background 0.2s ease;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
-}
-
-/* Firefox Scrollbar Styling */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #c1c1c1 #f1f1f1;
-}
-
-html {
-  scrollbar-width: auto;
-  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
-}
-
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 0 0% 3.9%;
+    /* shadcn bridge, mapped onto the signboard palette */
+    --background: 0 0% 100%;
+    --foreground: 216 12% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 216 12% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
+    --popover-foreground: 216 12% 8%;
+    --primary: 163 80% 20%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 80 6% 95%;
+    --secondary-foreground: 216 12% 8%;
+    --muted: 80 6% 95%;
+    --muted-foreground: 214 8% 39%;
+    --accent: 158 38% 95%;
+    --accent-foreground: 163 80% 20%;
+    --destructive: 4 74% 49%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 90 5% 88%;
+    --input: 90 4% 78%;
+    --ring: 163 80% 20%;
+    --radius: 4px;
+
+    --header-h: 3.75rem;
   }
 
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
-}
-
-@layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
 
-/* Typography & Language Font System */
-@layer base {
-  /* Default or Bengali mode typography */
-  html[lang="bn"],
-  html[lang="bn"] body {
-    font-family: var(--font-bangla), "Tiro Bangla", "Noto Serif Bengali", serif;
-    letter-spacing: 0.012em;
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scrollbar-color: #c6c9c4 transparent;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  html[lang="en"] body {
     line-height: 1.6;
   }
 
-  /* English mode typography */
-  html[lang="en"],
-  html[lang="en"] body {
-    font-family: var(--font-english), "Poppins", system-ui, sans-serif;
-    letter-spacing: normal;
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    line-height: 1.25;
   }
 
-  /* Fallback body */
-  body {
-    font-family: var(--font-bangla), var(--font-english), sans-serif;
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #d3ebe2;
+    color: #121417;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0A5C45;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: #0A5C45;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b727c;
+    opacity: 1;
+  }
+
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  /* scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c6c9c4;
+    border-radius: 8px;
+    border: 2px solid #fff;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8a9099;
+  }
+}
+
+@layer components {
+  /* The painted signboard field: flat brand, one inset frame line. */
+  .board {
+    @apply relative bg-brand text-white rounded-md;
+    outline: 1.5px solid rgba(255, 255, 255, 0.5);
+    outline-offset: -7px;
+  }
+  .board-lal {
+    @apply relative bg-lal text-white rounded-md;
+    outline: 1.5px solid rgba(255, 255, 255, 0.55);
+    outline-offset: -7px;
+  }
+
+  /* Signboard lettering: condensed, heavy. */
+  .lettering {
+    font-stretch: 78%;
+    font-variation-settings: "wdth" 78;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+  .lettering-semi {
+    font-stretch: 88%;
+    font-variation-settings: "wdth" 88;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Ruled list: one item per line, hairline between. */
+  .ruled > * + * {
+    @apply border-t border-line;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-line-strong bg-paper px-3 py-2.5 text-base text-ink transition-colors placeholder:text-ink-faint hover:border-ink-faint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-700 active:bg-brand-800;
+  }
+  .btn-call {
+    @apply btn bg-ink text-white hover:bg-ink-soft;
+  }
+  .btn-urgent {
+    @apply btn bg-lal text-white hover:bg-lal-700;
+  }
+  .btn-quiet {
+    @apply btn border border-line-strong bg-paper text-ink hover:border-ink-faint hover:bg-paper-wash;
+  }
+
+  .chip {
+    @apply inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm border border-line-strong bg-paper px-3.5 text-sm font-medium text-ink-soft transition-colors hover:border-ink-faint hover:text-ink;
+  }
+  .chip[aria-pressed="true"],
+  .chip[data-active="true"] {
+    @apply border-ink bg-ink text-white;
+  }
+
+  /* Square segmented control: painted counter tabs */
+  .segmented {
+    @apply inline-flex overflow-hidden rounded-md border border-line-strong;
+  }
+  .segmented > button {
+    @apply inline-flex min-h-[42px] items-center gap-1.5 px-3.5 text-sm font-semibold text-ink-soft transition-colors hover:bg-paper-wash;
+  }
+  .segmented > button + button {
+    @apply border-l border-line-strong;
+  }
+  .segmented > button[aria-pressed="true"] {
+    @apply bg-ink text-white hover:bg-ink;
+  }
+
+  /* Painted section band: small board naming a section */
+  .band {
+    @apply relative flex items-center justify-between gap-3 rounded-md bg-brand px-4 py-2.5 text-white;
+    outline: 1px solid rgba(255, 255, 255, 0.45);
+    outline-offset: -5px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,22 +1,24 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Home } from "lucide-react";
+import { Home, Search } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-6 text-center">
-      <h1 className="text-6xl font-bold text-gray-900 mb-4">404</h1>
-      <h2 className="text-2xl font-semibold mb-4">পেজটি খুঁজে পাওয়া যায়নি</h2>
-      <p className="text-gray-600 mb-8 max-w-md">
-        দুঃখিত, আপনি যে পেজটি খুঁজছেন সেটি পাওয়া যায়নি। পেজটি সরানো হয়েছে বা
-        লিংকটি ভুল হতে পারে।
+    <div className="container flex min-h-[60vh] flex-col items-start justify-center gap-5 py-16">
+      <div className="board px-6 py-5">
+        <p className="lettering tabular text-6xl text-marigold">৪০৪</p>
+      </div>
+      <h1 className="lettering-semi text-3xl text-ink">পেজটি খুঁজে পাওয়া যায়নি</h1>
+      <p className="max-w-md text-ink-soft">
+        লিংকটি ভুল হতে পারে, অথবা পেজটি সরিয়ে নেওয়া হয়েছে। হোম পেজ থেকে আবার খুঁজে দেখুন।
       </p>
-      <Button asChild>
-        <Link href="/" className="flex items-center gap-2">
-          <Home className="w-4 h-4" />
-          হোম পেজে ফিরে যান
+      <div className="flex flex-wrap gap-2">
+        <Link href="/" className="btn-primary">
+          <Home className="h-4 w-4" aria-hidden /> হোম পেজ
         </Link>
-      </Button>
+        <Link href="/search" className="btn-quiet">
+          <Search className="h-4 w-4" aria-hidden /> খুঁজুন
+        </Link>
+      </div>
     </div>
   );
 }
