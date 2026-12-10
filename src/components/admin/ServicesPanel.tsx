@@ -169,7 +169,7 @@ function ListingsView({ kind }: { kind: Kind }) {
               </li>
             ) : (
               <li key={r.id} className={cn("flex flex-wrap items-center gap-3 bg-paper px-4 py-3 sm:px-5", r.verificationStatus === "PENDING_REVIEW" && "bg-marigold-50/60")}>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-[1_1_16rem]">
                   <p className="flex flex-wrap items-center gap-2 font-bold text-ink">
                     {bn ? r.nameBn : r.name}
                     {r.isEmergency && <Siren className="h-4 w-4 text-lal" aria-label="24/7" />}

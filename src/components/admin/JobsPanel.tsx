@@ -164,7 +164,7 @@ function JobAdminRow({ job }: { job: AdminJob }) {
   return (
     <li className={cn("space-y-2 px-4 py-4", job.highlighted && "bg-brand-50")}>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-[1_1_16rem]">
           <p className="mb-1 flex flex-wrap items-center gap-x-2 text-xs">
             <span className="font-semibold text-brand">{JOB_KIND_LABELS[job.kind][bn ? "bn" : "en"]}</span>
             <span className="text-ink-mute">
@@ -416,7 +416,7 @@ function FeedRow({ feed }: { feed: JobFeed }) {
 
   return (
     <li className="flex flex-wrap items-start justify-between gap-3 px-4 py-3">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-[1_1_16rem]">
         <p className={cn("font-semibold", feed.enabled ? "text-ink" : "text-ink-faint")}>{feed.name}</p>
         <p className="text-xs text-ink-mute">
           {when ? (bn ? `শেষ চালানো: ${when} · নতুন ${toBnDigits(feed.lastNewCount)}টি` : `Last run: ${when} · ${feed.lastNewCount} new`) : bn ? "এখনো চালানো হয়নি" : "Not run yet"}

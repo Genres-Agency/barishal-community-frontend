@@ -444,7 +444,7 @@ function DonorsView() {
         ) : (
           <li key={d.id} className={cn("flex flex-wrap items-center gap-3 bg-paper px-4 py-3 sm:px-5", !d.consentToPublish && "opacity-70")}>
             <span className="lettering tabular flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-lal-50 text-lg text-lal-700">{d.bloodGroup}</span>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-[1_1_16rem]">
               <p className="font-bold text-ink">
                 {d.name}
                 {!d.consentToPublish && <span className="ml-2 text-xs font-semibold text-ink-mute">{bn ? "লুকানো" : "Hidden"}</span>}
