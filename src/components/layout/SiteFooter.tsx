@@ -78,9 +78,20 @@ export default function SiteFooter() {
       <div className="border-t border-line">
         <div className="container flex flex-wrap items-center justify-between gap-2 py-4 text-xs text-ink-mute">
           <span>© {new Date().getFullYear()} {bn ? "বরিশাল কমিউনিটি" : "Barishal Community"}</span>
-          <Link href="/services?tab=notices" className="hover:text-ink">
-            {bn ? "ভুল তথ্য পেলে জানান" : "Report incorrect information"}
-          </Link>
+          <nav aria-label={bn ? "সাইট সম্পর্কে" : "About the site"} className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link href="/about" className="hover:text-ink">
+              {bn ? "আমাদের সম্পর্কে" : "About us"}
+            </Link>
+            <Link href="/privacy" className="hover:text-ink">
+              {bn ? "গোপনীয়তা নীতি" : "Privacy policy"}
+            </Link>
+            <Link href="/terms" className="hover:text-ink">
+              {bn ? "শর্তাবলি" : "Terms"}
+            </Link>
+            <Link href="/services?tab=notices" className="hover:text-ink">
+              {bn ? "ভুল তথ্য পেলে জানান" : "Report incorrect information"}
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

@@ -3,7 +3,7 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import ReduxProvider from "@/lib/providers/ReduxProviders";
 import { LocaleProvider } from "@/lib/i18n";
-import { SITE_DESCRIPTION_BN, SITE_NAME_BN, SITE_NAME_EN, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_DESCRIPTION_BN, SITE_NAME_BN, SITE_NAME_EN, SITE_URL } from "@/lib/site";
 import { DEFAULT_OG_IMAGE, OG_SIZE } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
 import { Anek_Bangla } from "next/font/google";
@@ -87,6 +87,7 @@ const jsonLd = {
       alternateName: SITE_NAME_EN,
       url: SITE_URL,
       logo: `${SITE_URL}/icons/icon-512.png`,
+      email: CONTACT_EMAIL,
       areaServed: { "@type": "AdministrativeArea", name: "Barishal Division, Bangladesh" },
     },
   ],
