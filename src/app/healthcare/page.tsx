@@ -1,21 +1,11 @@
 import type { Metadata } from "next";
+import { HEALTHCARE_SEO, hubMetadata } from "@/lib/seo";
 import HealthcareHub from "@/components/healthcare/HealthcareHub";
 
-export const metadata: Metadata = {
-  title: "ডাক্তারের চেম্বার, সিরিয়াল ও SBMCH — বরিশাল স্বাস্থ্যসেবা",
-  description:
-    "বরিশালের বিশেষজ্ঞ ডাক্তারদের চেম্বার, রোগী দেখার সময় ও ফি, অনলাইনে সিরিয়াল, শের-ই-বাংলা মেডিকেল কলেজ হাসপাতালের জরুরি ও আউটডোর তথ্য, পরীক্ষার খরচ এবং রক্তদাতা।",
-  keywords: [
-    "বরিশাল ডাক্তার চেম্বার",
-    "বরিশাল ডাক্তার সিরিয়াল",
-    "শের-ই-বাংলা মেডিকেল কলেজ হাসপাতাল",
-    "SBMCH Barishal",
-    "বরিশাল রক্তদাতা",
-    "Barishal doctor list",
-    "Barishal diagnostic test price",
-  ],
-  alternates: { canonical: "/healthcare" },
-};
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ tab?: string }> }): Promise<Metadata> {
+  const { tab } = await searchParams;
+  return hubMetadata(HEALTHCARE_SEO, tab);
+}
 
 export default async function HealthcarePage({
   searchParams,
