@@ -4,6 +4,7 @@ import { ErrorBoundary } from "@/components/ui/error-boundary";
 import ReduxProvider from "@/lib/providers/ReduxProviders";
 import { LocaleProvider } from "@/lib/i18n";
 import { SITE_DESCRIPTION_BN, SITE_NAME_BN, SITE_NAME_EN, SITE_URL } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, OG_SIZE } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
 import { Anek_Bangla } from "next/font/google";
 import { Toaster } from "sonner";
@@ -37,18 +38,23 @@ export const metadata: Metadata = {
     "Barishal doctor list",
     "Barishal to Kuakata",
   ],
-  alternates: { canonical: "/" },
+  // Each page sets its own canonical, og:url and image via pageMetadata() in src/lib/seo.ts.
+  // These defaults only cover pages that don't (404, search, admin).
   openGraph: {
     type: "website",
     siteName: SITE_NAME_BN,
     locale: "bn_BD",
-    alternateLocale: ["en_US"],
     title: SITE_NAME_BN,
     description: SITE_DESCRIPTION_BN,
-    url: "/",
+    images: [{ url: DEFAULT_OG_IMAGE, ...OG_SIZE, alt: SITE_NAME_BN, type: "image/png" }],
   },
-  twitter: { card: "summary", title: SITE_NAME_BN, description: SITE_DESCRIPTION_BN },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME_BN,
+    description: SITE_DESCRIPTION_BN,
+    images: [DEFAULT_OG_IMAGE],
+  },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   formatDetection: { telephone: true },
 };
 
@@ -80,6 +86,7 @@ const jsonLd = {
       name: SITE_NAME_BN,
       alternateName: SITE_NAME_EN,
       url: SITE_URL,
+      logo: `${SITE_URL}/icons/icon-512.png`,
       areaServed: { "@type": "AdministrativeArea", name: "Barishal Division, Bangladesh" },
     },
   ],

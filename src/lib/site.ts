@@ -1,4 +1,12 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+/**
+ * The public site address. Share previews need it to be absolute and public, so if
+ * NEXT_PUBLIC_SITE_URL is not set we fall back to Vercel's production domain before localhost.
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
+  "http://localhost:3000"
+).replace(/\/$/, "");
 
 export const SITE_NAME_BN = "বরিশাল কমিউনিটি";
 export const SITE_NAME_EN = "Barishal Community";
